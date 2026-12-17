@@ -34,8 +34,10 @@ register in the same motion.
 ## 4. Why the stock gripper fails
 
 A stock fingertip is about 9 mm thick. The shoulders are only 6 mm apart, and the floors
-are 16–21 mm below the top. The stock control attempts both rows and the transfer. The
-geometric prediction is zero qualified sites. A measured result is pending the simulator run.
+are 16–21 mm below the top. The stock control attempts both rows and the transfer. On a
+development scene, the stock fingers qualified 0 of 6 sites in one row and 0 of 6 in the
+other. The printed wrong-tool control qualified 0 and 0 on that same scene. Both
+programs finished normally and failed the inspection requirement.
 
 ## 5. Tool structure
 
