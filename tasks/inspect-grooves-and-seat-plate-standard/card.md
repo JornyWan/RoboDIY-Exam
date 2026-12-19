@@ -34,8 +34,9 @@ register in the same motion.
 ## 4. Why the stock gripper fails
 
 A stock fingertip is about 9 mm thick. The shoulders are only 6 mm apart, and the floors
-are 16–21 mm below the top. The stock control attempts both rows and the transfer. New gate
-measurements are pending for this revision.
+are 16–21 mm below the top. The stock control attempts both rows and the transfer. In the public
+scene it reached zero of the twelve inspection sites. A control tool with a 9 mm wide
+tip also reached zero sites. The reference reached all twelve.
 
 ## 5. Tool structure
 
