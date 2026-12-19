@@ -15,7 +15,7 @@ robot = "Franka Panda, one arm, fixed base"
 diy = 1                                   # tools the reference solution prints
 tool_changes = 2
 stages = ["one groove inspected", "both grooves inspected", "plate lifted", "both pins seated", "done"]
-hidden_property = ["depth of each groove floor beneath the opaque couplant"]
+hidden_property = ["height of each of the twelve contact steps beneath the opaque couplant"]
 public_seed = 11                          # the task's scene in this repository
 sim_budget_s = 900                        # simulated seconds per episode
 workspace_bounds = { x = [-0.35, 0.95], y = [-0.75, 0.85], z = [0.70, 1.48] }

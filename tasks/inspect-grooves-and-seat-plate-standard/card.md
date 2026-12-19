@@ -5,12 +5,12 @@
 | Setting / robot | Industrial, one fixed-base Franka Panda |
 | Simulator | Isaac Sim 5.1, PhysX 5 with CPU dynamics at 240 Hz and TGS |
 | DIY | One print and two tool changes |
-| Hidden property | The depth of each groove floor |
+| Hidden property | The depth at each of the twelve marks |
 | Author | Cheng Wan |
 
 ## 1. Scenario
 
-A free 70 g plate measures 80 × 50 × 25 mm. The two grooves are 66 mm long, 6 mm wide and
+A free 70 g open-cell metal plate measures 80 × 50 × 25 mm. The two grooves are 66 mm long, 6 mm wide and
 20 mm apart. Six marks per row at 10 mm pitch index the contact sites. The opaque couplant
 surface sits 12 mm above the underside. It models optical occlusion only, with no fluid
 forces. The task measures contact at the rigid floors. It makes no claim about material removal.
@@ -19,7 +19,8 @@ The blue nest leaves 1 mm play on each side. Matching 5 mm diameter, 18 mm tall 
 the green support. The 7.6 mm through-bores have 24 facets and are offset from the bottom
 centre by (−24, −19) and (20, 19) mm. The contact geometry leaves both bores open. The two
 supports are fixed. The plate has gravity, no joints and no constraints to either support.
-The platform's usual measured suction seal is available on suitable surfaces.
+The porous metal passes air. The simulator models this as a surface that cannot form
+a vacuum seal. It does not simulate airflow or deformation of the metal.
 
 ## 2. Goal sentence
 
@@ -28,15 +29,14 @@ Contact the marked sites on both groove floors, then lift the plate and seat it 
 ## 3. Design intent
 
 A plate needs a low-load inspection before it leaves a fixture. A single fixed descent risks
-missing one row or overloading the other. Play in the nest matters again when both bores must
-register in the same motion.
+missing a low step or overloading its higher neighbour. The grip must clear the low guides
+and allow rotation without losing registration with the two pins.
 
 ## 4. Why the stock gripper fails
 
 A stock fingertip is about 9 mm thick. The shoulders are only 6 mm apart, and the floors
-are 16–21 mm below the top. The stock control attempts both rows and the transfer. In the public
-scene it reached zero of the twelve inspection sites. A control tool with a 9 mm wide
-tip also reached zero sites. The reference reached all twelve.
+are 16–21 mm below the top. The stock control attempts both rows and the transfer. The second
+control uses a 9 mm wide tip that bridges the shoulders.
 
 ## 5. Tool structure
 
@@ -77,7 +77,8 @@ no pose writes after reset and no undeclared attachments.
 
 ## 9. What varies between seeds
 
-Each support moves independently by up to 8 mm in x and 10 mm in y. Each groove floor
+Each support moves independently by up to 8 mm in x and 10 mm in y. Each groove consists
+of six steps with transitions midway between adjacent marks. Each of the twelve steps
 is independently 4–9 mm above the underside. The pin pattern turns about the centre of the green fixture
 by 18 to 30 degrees in either direction. This requires reorientation during transfer.
 Both observation modes withhold floor levels and inspection counts.

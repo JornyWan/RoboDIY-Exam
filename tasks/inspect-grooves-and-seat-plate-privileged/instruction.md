@@ -8,11 +8,15 @@ Everything you do happens in the scene that is graded: there are no resets.
 
 Contact the marked sites on both groove floors, then lift the plate and seat it on both locating pins.
 
-The metal plate starts between low guides on a blue nest. It has two parallel grooves, six orange
+The porous metal plate starts between low guides on a blue nest. It has two parallel grooves, six orange
 index marks beside each one and two through-holes near opposite corners. A green fixture on the other
-side of the bench has two upright pins. Keep the marked side up. The two-pin pattern is rotated relative to the starting plate. Both fixture
-positions and the orientation of the pin pair change between scenes. Opaque inspection paste hides the rigid floor of each groove. The two depths vary
-independently and are never reported. The paste offers negligible resistance.
+side of the bench has two upright pins. Keep the marked side up. The two-pin pattern is rotated
+relative to the starting plate. Both fixture positions and the pin orientation vary between scenes.
+
+Each groove has six flat steps, one per mark. The height changes halfway between adjacent
+marks. The twelve floor heights vary independently and are never reported. Opaque inspection
+paste hides the steps and offers negligible resistance. The plate is made of open-cell metal.
+Air passes through it, so a vacuum cup cannot hold it. Use a mechanical grip for transfer.
 
 - Each orange tick points across the adjacent groove to a site on its centreline. Inspect all
   12 sites, six in each row, before the first lift. A site needs 0.12 s of

@@ -13,7 +13,8 @@ Q0 = [0., -.45, 0., -2.25, 0., 1.85, .785, .03, .03]
 MAIN_CAM = ((1.41, -1.28, 1.58), (.36, .035, .91), 30.)
 PIP_OFF, PIP_FOCAL = (.07, -.11, .185), 42.
 PARTS = {"plate": ROOT + "/Plate"}
-SEALABLE = {"plate": True}
+# Air passes through the open-cell metal even on its flat lands.
+SEALABLE = {"plate": False}
 DECLARED_JOINTS = []
 FAST_CONTACTS = True
 IK_SMOOTH = True
@@ -33,7 +34,7 @@ def make_spec(seed, variant=None):
         "width": .006, "length": .066, "film_z": .012,
         "bore_xy": [[-.024, -.019], [.020, .019]], "bore_radius": .0038,
         "pin_radius": .0025, "pin_height": .018,
-        "floor_z": rng.uniform(.004, .009, size=2).tolist(),
+        "floor_z": rng.uniform(.004, .009, size=(2, 6)).tolist(),
         "hidden": ["floor_z"],
         "inspection": {"radius_m": .0045, "floor_tol_m": .001, "normal_fraction": .90,
                        "min_N": .25, "max_N": 12., "sample_hz": 240,
@@ -85,7 +86,7 @@ def _plate(A, spec):
 
     base = PARTS["plate"]
     S.rigid(A, base, spec["nest"], 0., spec["mass_kg"])
-    metal = A.mat("SatinAlloy", (.49, .56, .62), .39, .65)
+    metal = A.mat("PorousAlloy", (.43, .49, .54), .81, .44)
     pm = A.pmat("PlateContact", .65, .5)
     ink = A.mat("RegistrationInk", (.97, .20, .024), .58)
     paste = A.mat("Couplant", (.026, .11, .15), .24)
@@ -113,7 +114,12 @@ def _plate(A, spec):
         w, l = spec["width"]/2, spec["length"]/2
         bar(f"EndA{i}", -.04, -l, y-w, y+w)
         bar(f"EndB{i}", l, .04, y-w, y+w)
-        bar(f"Floor{i}", -l, l, y-w, y+w, spec["floor_z"][i])
+        # Each marked pad is one solid column. The risers sit halfway
+        # between marks, outside the accepted contact discs.
+        marks = spec["site_x"]
+        edges = [-l] + [(a+b)/2 for a, b in zip(marks, marks[1:])] + [l]
+        for j, height in enumerate(spec["floor_z"][i]):
+            bar(f"Floor{i}_{j}", edges[j], edges[j+1], y-w, y+w, height)
         # The opaque film is an optical model only. It yields without load.
         A.box(f"{base}/Couplant{i}", (0., y, spec["film_z"]-.0001),
               (2*l, 2*w, .0002), paste, 0.)
@@ -232,9 +238,11 @@ def on_contact(env, a, b, points):
         ly = v[0]*dx + v[1]*dy + v[2]*dz
         lz = n[0]*dx + n[1]*dy + n[2]*dz
         for i, sy in enumerate(spec["row_y"]):
-            if abs(lz-spec["floor_z"][i]) > c["floor_tol_m"] or abs(ly-sy) > spec["width"]/2:
+            if abs(ly-sy) > spec["width"]/2:
                 continue
             for j, sx in enumerate(spec["site_x"]):
+                if abs(lz-spec["floor_z"][i][j]) > c["floor_tol_m"]:
+                    continue
                 k = 6*i + j
                 if env._last_sample[k] != tick and math.hypot(lx-sx, ly-sy) <= c["radius_m"]:
                     env._dwell[k] += 1
