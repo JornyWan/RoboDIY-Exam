@@ -5,7 +5,7 @@ import numpy as np
 
 TASK_ID = "inspect-grooves-and-seat-plate-standard"
 TITLE = "Inspect grooves and seat plate"
-GOAL = "Contact the marked sites on both groove floors, then lift the plate and seat it on both locating pins."
+GOAL = "Inspect both grooves and seat the plate on the pair of pins assigned to the deepest site."
 LEVEL = "hard"
 ROOT = "/World/Cell"
 TOOL_NAMES = {"T00": "stock fingers"}
@@ -31,24 +31,32 @@ def make_spec(seed, variant=None):
     spec = {
         "seed": int(seed), "robot_base": [0., 0., .76], "clear_top_z": 1.08,
         "station": {"center_xy": [.06, .60], "top_z": 1.06, "opening": [.28, .22], "depth": .27},
-        "nest": place(.44, -.17), "seat": place(.46, .15),
+        "nest": place(.44, -.17),
         "size": [.08, .05, .025], "mass_kg": .070,
         "row_y": [-.010, .010], "site_x": marks,
         "width": .006, "length": len(marks) * pitch, "film_z": .012,
         "bore_xy": [[-.024, -.019], [.020, .019]], "bore_radius": .0038,
         "pin_radius": .0025, "pin_height": .018,
-        "floor_z": rng.uniform(.004, .009, size=(2, 6)).tolist(),
+        "floor_z": rng.uniform(.0065, .009, size=(2, 6)).tolist(),
         "hidden": ["floor_z"],
         "inspection": {"radius_m": .0045, "floor_tol_m": .001, "normal_fraction": .90,
                        "min_N": .25, "max_N": 12., "sample_hz": 240,
                        "nest_xy_m": .003, "nest_z_m": .0015},
     }
 
-    # Each fixture is drilled with a rotated pin pattern. Keep the actual
-    # offsets observable. The plate still starts straight in the blue nest.
-    a = math.radians(float(rng.choice([-1., 1.])) * float(rng.uniform(18., 30.)))
-    c, s = math.cos(a), math.sin(a)
-    spec["pin_xy"] = [[c*x-s*y, s*x+c*y] for x, y in spec["bore_xy"]]
+    # One thin section per part. The other steps stand at least 1.5 mm higher.
+    row, col = divmod(int(rng.integers(12)), 6)
+    spec["floor_z"][row][col] = float(rng.uniform(.004, .005))
+    # Row-major fixture order follows increasing world y, then x within a row.
+    # No fixture depends on which region needs rework.
+    spec["pallets"] = []
+    for y in (.070, .204):
+        for x in (.350, .475, .600):
+            a = math.radians(float(rng.choice([-1., 1.])) * float(rng.uniform(18., 30.)))
+            c, s = math.cos(a), math.sin(a)
+            position = [float(x + rng.uniform(-.004, .004)), float(y + rng.uniform(-.006, .006)), .840]
+            pins = [[c*u-s*v, s*u+c*v] for u, v in spec["bore_xy"]]
+            spec["pallets"].append({"seat": position, "pin_xy": pins})
     return spec
 
 
@@ -60,7 +68,7 @@ def CAMERAS(spec):
     return {
         "overview": MAIN_CAM,
         "nest": ((.455, -.200, 1.19), (.44, -.17, .85), 52.),
-        "pins": ((.47, .125, 1.19), (.46, .15, .85), 52.),
+        "pins": ((.475, .137, 1.37), (.475, .137, .84), 26.),
         "side": ((.95, -.03, 1.00), (.45, -.01, .85), 25.),
     }
 
@@ -151,19 +159,20 @@ def build_scene(A, spec, backdrop=True):
         A.box(ROOT+"/Room/Wall", (-.85, 0, 1.4), (.12, 5., 2.8), wall)
         A.box(ROOT+"/Room/Trim", (-.785, 0, 1.), (.008, 5., .09), blue)
     S.add_station(A, spec, cabinet=True, base_color=(.18, .22, .23), stripe=(.9, .65, .09))
-    for key, mat in (("Nest", blue), ("Seat", green)):
-        x, y, z = spec[key.lower()]
-        path = ROOT + "/" + key
-        _block(A, path+"/Support", (x, y, (.70+z)/2), (.12, .10, z-.70), mat, pm)
-        if key == "Nest":
-            for i, (ox, oy, dx, dy) in enumerate([(-.045, 0, .008, .068), (.045, 0, .008, .068),
-                                                 (0, -.030, .080, .008), (0, .030, .080, .008)]):
-                _block(A, path+f"/Guide{i}", (x+ox, y+oy, z+.004), (dx, dy, .008), mat, pm)
-        else:
-            for i, (dx, dy) in enumerate(spec["pin_xy"]):
-                h = spec["pin_height"]
-                prim = A.prism(path+f"/Pin{i}", (x+dx, y+dy, z+h/2), spec["pin_radius"], h, pins, 32)
-                A.make_collider(prim, pm, .00025)
+    x, y, z = spec["nest"]
+    path = ROOT + "/Nest"
+    _block(A, path+"/Support", (x, y, (.70+z)/2), (.12, .10, z-.70), blue, pm)
+    for i, (ox, oy, dx, dy) in enumerate([(-.045, 0, .008, .068), (.045, 0, .008, .068),
+                                         (0, -.030, .080, .008), (0, .030, .080, .008)]):
+        _block(A, path+f"/Guide{i}", (x+ox, y+oy, z+.004), (dx, dy, .008), blue, pm)
+    for index, pallet in enumerate(spec["pallets"]):
+        path = ROOT + f"/Seat/Pallet{index}"
+        x, y, z = pallet["seat"]
+        _block(A, path+"/Support", (x, y, (.70+z)/2), (.112, .10, z-.70), green, pm)
+        for i, (dx, dy) in enumerate(pallet["pin_xy"]):
+            h = spec["pin_height"]
+            prim = A.prism(path+f"/Pin{i}", (x+dx, y+dy, z+h/2), spec["pin_radius"], h, pins, 32)
+            A.make_collider(prim, pm, .00025)
     _plate(A, spec)
     return {"couplant": "opaque optical surface, negligible resistance", "mechanisms": []}
 
@@ -200,9 +209,10 @@ def privileged_observation(env):
     s = env.spec
     return {"objects": {"plate": {**env.part_state("plate"), **{k: s[k] for k in
             ("size", "bore_xy", "bore_radius", "row_y", "site_x", "width", "length", "film_z")}}},
-            "fixtures": {"nest": s["nest"], "seat": s["seat"], "pin_xy": s["pin_xy"],
+            "fixtures": {"nest": s["nest"], "pallets": s["pallets"],
                          "pin_height": s["pin_height"], "pin_radius": s["pin_radius"],
-                         "support_size": [.120, .100, .140], "guide_height": .008,
+                         "nest_size": [.120, .100, .140], "pallet_size": [.112, .100, .140],
+                         "guide_height": .008,
                          "guide_opening": [.082, .052]}}
 
 

@@ -6,17 +6,28 @@ Everything you do happens in the scene that is graded: there are no resets.
 
 ## The task
 
-Contact the marked sites on both groove floors, then lift the plate and seat it on both locating pins.
+Inspect both grooves and seat the plate on the pair of pins assigned to the deepest site.
 
-The porous metal plate starts between low guides on a blue nest. It has two parallel grooves, six orange
-index marks beside each one and two through-holes near opposite corners. A green fixture on the other
-side of the bench has two upright pins. Keep the marked side up. The two-pin pattern is rotated
-relative to the starting plate. Both fixture positions and the pin orientation vary between scenes.
+The plate starts between low guides on a blue nest. It has two parallel grooves, six orange
+index marks beside each one and two through-holes near opposite corners. Each green fixture
+has two upright pins. The fixtures can shift independently between scenes.
 
-Each groove has six flat steps, one per mark. The height changes halfway between adjacent
-marks. The twelve floor heights vary independently and are never reported. Opaque inspection
-paste hides the steps and offers negligible resistance. The plate is made of open-cell metal.
-Air passes through it, so a vacuum cup cannot hold it. Use a mechanical grip for transfer.
+Each groove has six flat steps with boundaries halfway between adjacent marks. Opaque paste
+hides the floors and offers negligible resistance. One of the twelve sites is at least 1.5 mm
+deeper than every other site. Both observation modes withhold the floor heights and contact
+counts. Air passes through this porous metal, so a vacuum cup cannot hold it.
+
+The six green rework fixtures form two rows of three. Choose the one corresponding to the
+deepest site, using the plate's **starting orientation**.
+
+- The groove on the lower world-y side maps to the row of fixtures with lower world y.
+  The other groove maps to the row with higher world y.
+- Within each groove, read the six orange marks in order of increasing world x. Marks 1–2
+  map to the fixture with the smallest x in that row, 3–4 to the middle, 5–6 to the largest.
+- All six pairs of pins fit the plate. Only the assigned pair counts. Each pair has its own
+  rotation. Keep the marked face up.
+
+Acceptance criteria
 
 - Each orange tick points across the adjacent groove to a site on its centreline. Inspect all
   12 sites, six in each row, before the first lift. A site needs 0.12 s of
@@ -25,18 +36,19 @@ Air passes through it, so a vacuum cup cannot hold it. Use a mechanical grip for
   of the contact force count. Each site counts at most once per physics step (240 Hz).
 - During inspection the plate's bottom centre must stay within 3 mm horizontally and 1.5 mm vertically
   of the centre of the blue nest's supporting face. Lift that point at least 25 mm above the face.
-- Keep sustained load on the plate and both fixtures at or below 60 N throughout. For each 30 Hz
-  sample sum the peak robot or tool contact force for each pair with the plate or either fixture.
+- Keep sustained load on the plate and all fixtures at or below 60 N throughout. For each 30 Hz
+  sample sum the peak robot or tool contact force for each pair with the plate, blue nest or green fixtures as a group.
   The sustained load is the median over three consecutive samples.
 - For the entire final second, each bottom bore centre must be within 1.2 mm horizontally of its
-  pin axis, the plate's bottom centre within 3 mm vertically of the green supporting face and its
+  assigned pin axis, the plate's bottom centre within 3 mm vertically of that green supporting face and its
   upper face within 3 degrees of level, facing up. Let go completely, with no robot or tool contact
   or suction attachment. The plate must stay below 0.01 m/s and 0.1 rad/s throughout that second.
 
 Positions are in metres in the world frame, z up. Angles for motion are degrees. Plate coordinates
 start at the centre of its bottom face. The local x axis runs along the grooves, parallel to world
-x at the start. Pin offsets are in world axes relative to the centre of the green supporting face.
-The two pins match the bores in the same order. Viewed from above, the required turn
+x at the start. Pin offsets are in world axes relative to the centre of each green supporting face.
+Where fixture geometry is available, the first three fixtures form the lower-y row and the
+last three the higher-y row. Within each row the order is increasing x. Pins are in bore order. Viewed from above, the required turn
 is 18 to 30 degrees clockwise or counterclockwise.
 
 ## How you control the robot

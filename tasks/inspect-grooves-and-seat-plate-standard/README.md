@@ -1,7 +1,8 @@
 # Inspect grooves and seat plate
 
-Two rows of orange marks run along a porous metal plate. At each mark the robot must make a gentle,
-measurable contact with a groove floor hidden under opaque inspection paste. The stock fingers
-stop at the shoulders. The floor can change height at every mark. A vacuum cup cannot seal
-on the porous surface. After inspection the robot must grasp the plate, lift it clear of the
-guides, turn it to match the two pins and leave it seated and still.
+A porous workpiece has a thin spot under one of twelve marked steps. Opaque paste hides
+the floors of two narrow grooves. Inspect every mark under light contact, identify the
+deepest site and deliver the part to the corresponding rework fixture. The six fixtures
+mirror the two grooves, with one fixture for each pair of consecutive marks. Each accepts
+the same bores at a different angle. The workpiece must come to rest on both pins after
+the robot lets go.

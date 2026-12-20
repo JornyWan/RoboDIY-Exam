@@ -17,20 +17,37 @@ forces. The task measures contact at the rigid floors. It makes no claim about m
 
 The blue nest leaves 1 mm play on each side. Matching 5 mm diameter, 18 mm tall pins stand on
 the green support. The 7.6 mm through-bores have 24 facets and are offset from the bottom
-centre by (−24, −19) and (20, 19) mm. The contact geometry leaves both bores open. The two
+centre by (−24, −19) and (20, 19) mm. The contact geometry leaves both bores open. All
 supports are fixed. The plate has gravity, no joints and no constraints to either support.
 The porous metal passes air. The simulator models this as a surface that cannot form
 a vacuum seal. It does not simulate airflow or deformation of the metal.
 
+Each groove has six flat steps with boundaries halfway between adjacent marks. Opaque paste
+hides the floors and offers negligible resistance. One of the twelve sites is at least 1.5 mm
+deeper than every other site. Both observation modes withhold the floor heights and contact
+counts. Air passes through this porous metal, so a vacuum cup cannot hold it.
+
+The six green rework fixtures form two rows of three. Choose the one corresponding to the
+deepest site, using the plate's **starting orientation**.
+
+- The groove on the lower world-y side maps to the row of fixtures with lower world y.
+  The other groove maps to the row with higher world y.
+- Within each groove, read the six orange marks in order of increasing world x. Marks 1–2
+  map to the fixture with the smallest x in that row, 3–4 to the middle, 5–6 to the largest.
+- All six pairs of pins fit the plate. Only the assigned pair counts. Each pair has its own
+  rotation. Keep the marked face up.
+
 ## 2. Goal sentence
 
-Contact the marked sites on both groove floors, then lift the plate and seat it on both locating pins.
+Inspect both grooves and seat the plate on the pair of pins assigned to the deepest site.
 
 ## 3. Design intent
 
 A plate needs a low-load inspection before it leaves a fixture. A single fixed descent risks
 missing a low step or overloading its higher neighbour. The grip must clear the low guides
-and allow rotation without losing registration with the two pins.
+and allow rotation without losing registration with the two pins. The inspection identifies
+the thin region for rework. Even perfect seating on the wrong fixture routes the part to the
+wrong operation and fails the task.
 
 ## 4. Why the stock gripper fails
 
@@ -56,11 +73,11 @@ The program, designs, controls and trial records stay in the private package.
   of the contact force count. Each site counts at most once per physics step (240 Hz).
 - During inspection the plate's bottom centre must stay within 3 mm horizontally and 1.5 mm vertically
   of the centre of the blue nest's supporting face. Lift that point at least 25 mm above the face.
-- Keep sustained load on the plate and both fixtures at or below 60 N throughout. For each 30 Hz
-  sample sum the peak robot or tool contact force for each pair with the plate or either fixture.
+- Keep sustained load on the plate and all fixtures at or below 60 N throughout. For each 30 Hz
+  sample sum the peak robot or tool contact force for each pair with the plate, blue nest or green fixtures as a group.
   The sustained load is the median over three consecutive samples.
 - For the entire final second, each bottom bore centre must be within 1.2 mm horizontally of its
-  pin axis, the plate's bottom centre within 3 mm vertically of the green supporting face and its
+  assigned pin axis, the plate's bottom centre within 3 mm vertically of that green supporting face and its
   upper face within 3 degrees of level, facing up. Let go completely, with no robot or tool contact
   or suction attachment. The plate must stay below 0.01 m/s and 0.1 rad/s throughout that second.
 
@@ -72,16 +89,15 @@ no pose writes after reset and no undeclared attachments.
 1. **one groove inspected** — six accepted sites in either row.
 2. **both grooves inspected** — all twelve sites accepted.
 3. **plate lifted** — the first 25 mm lift follows inspection.
-4. **both pins seated** — both bore errors, height and tilt meet their limits after the lift.
+4. **correct pallet seated** — both bores align on the assigned fixture after the lift, within height and tilt limits.
 5. **done** — all predicates hold, including the final second and the load limit.
 
 ## 9. What varies between seeds
 
-Each support moves independently by up to 8 mm in x and 10 mm in y. Each groove consists
-of six steps with transitions midway between adjacent marks. Each of the twelve steps
-is independently 4–9 mm above the underside. The pin pattern turns about the centre of the green fixture
-by 18 to 30 degrees in either direction. This requires reorientation during transfer.
-Both observation modes withhold floor levels and inspection counts.
+The nest moves by up to 8 mm in x and 10 mm in y. Each rework pallet moves by up to 4 mm
+in x and 6 mm in y. Its pin pattern turns 18 to 30 degrees in either direction. One uniformly
+chosen site has a floor 4–5 mm above the underside. The other eleven have independent heights
+of 6.5–9 mm. The fixture layout carries no indication of which site is thin.
 
 ## 10. Assets and licences
 

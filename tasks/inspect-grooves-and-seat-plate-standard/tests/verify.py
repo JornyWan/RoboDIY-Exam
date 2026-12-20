@@ -12,20 +12,28 @@ TOL = {
     "tilt_deg": 3., "sustained_N": 60., "window_samples": 3,
     "still_s": 1., "linear_m_s": .01, "angular_rad_s": .1,
 }
-STAGES = ["one groove inspected", "both grooves inspected", "plate lifted", "both pins seated", "done"]
+STAGES = ["one groove inspected", "both grooves inspected", "plate lifted", "correct pallet seated", "done"]
+
+
+def _destination(spec):
+    floors = spec["floor_z"]
+    i, j = min(((r, c) for r in range(2) for c in range(6)), key=lambda rc: floors[rc[0]][rc[1]])
+    return 3*i + j//2
 
 
 def _fit(p, spec):
+    index = _destination(spec)
+    pallet = spec["pallets"][index]
     w, x, y, z = p["quat_wxyz"]
-    dx, dy, dz = (a-b for a, b in zip(p["pos"], spec["seat"]))
+    dx, dy, dz = (a-b for a, b in zip(p["pos"], pallet["seat"]))
     errors = []
-    for (ax, ay), (px, py) in zip(spec["bore_xy"], spec["pin_xy"], strict=True):
+    for (ax, ay), (px, py) in zip(spec["bore_xy"], pallet["pin_xy"], strict=True):
         ex = dx + ax - px - 2*(y*y+z*z)*ax + 2*(x*y-w*z)*ay
         ey = dy + ay - py + 2*(x*y+w*z)*ax - 2*(x*x+z*z)*ay
         errors.append(math.hypot(ex, ey))
     tilt = math.degrees(math.acos(max(-1., min(1., 1-2*(x*x+y*y)))))
     ok = max(errors) <= TOL["pin_m"] and abs(dz) <= TOL["height_m"] and tilt <= TOL["tilt_deg"]
-    return {"ok": ok, "pin_errors_m": errors, "height_error_m": abs(dz), "tilt_deg": tilt}
+    return {"ok": ok, "required_pallet": index, "pin_errors_m": errors, "height_error_m": abs(dz), "tilt_deg": tilt}
 
 
 def _load(row):
