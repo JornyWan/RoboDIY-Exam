@@ -31,7 +31,7 @@ def make_spec(seed, variant=None):
         "nest": place(.44, -.17), "seat": place(.46, .15),
         "size": [.08, .05, .025], "mass_kg": .070,
         "row_y": [-.010, .010], "site_x": [-.025, -.015, -.005, .005, .015, .025],
-        "width": .006, "length": .066, "film_z": .012,
+        "width": .006, "length": .060, "film_z": .012,
         "bore_xy": [[-.024, -.019], [.020, .019]], "bore_radius": .0038,
         "pin_radius": .0025, "pin_height": .018,
         "floor_z": rng.uniform(.004, .009, size=(2, 6)).tolist(),

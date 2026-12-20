@@ -10,7 +10,7 @@
 
 ## 1. Scenario
 
-A free 70 g open-cell metal plate measures 80 × 50 × 25 mm. The two grooves are 66 mm long, 6 mm wide and
+A free 70 g open-cell metal plate measures 80 × 50 × 25 mm. The two grooves are 60 mm long, 6 mm wide and
 20 mm apart. Six marks per row at 10 mm pitch index the contact sites. The opaque couplant
 surface sits 12 mm above the underside. It models optical occlusion only, with no fluid
 forces. The task measures contact at the rigid floors. It makes no claim about material removal.
