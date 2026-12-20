@@ -25,13 +25,16 @@ def make_spec(seed, variant=None):
     def place(x, y):
         return [float(x + rng.uniform(-.008, .008)), float(y + rng.uniform(-.010, .010)), .840]
 
+    # Each step spans one pitch, including both ends. Centre the marks on the steps.
+    pitch = .010
+    marks = [-.025, -.015, -.005, .005, .015, .025]
     spec = {
         "seed": int(seed), "robot_base": [0., 0., .76], "clear_top_z": 1.08,
         "station": {"center_xy": [.06, .60], "top_z": 1.06, "opening": [.28, .22], "depth": .27},
         "nest": place(.44, -.17), "seat": place(.46, .15),
         "size": [.08, .05, .025], "mass_kg": .070,
-        "row_y": [-.010, .010], "site_x": [-.025, -.015, -.005, .005, .015, .025],
-        "width": .006, "length": .060, "film_z": .012,
+        "row_y": [-.010, .010], "site_x": marks,
+        "width": .006, "length": len(marks) * pitch, "film_z": .012,
         "bore_xy": [[-.024, -.019], [.020, .019]], "bore_radius": .0038,
         "pin_radius": .0025, "pin_height": .018,
         "floor_z": rng.uniform(.004, .009, size=(2, 6)).tolist(),
