@@ -29,9 +29,12 @@ One short turn cannot complete the job.
 
 ## 4. Why the stock gripper fails (measured)
 
-The flats are 53–57 mm below the rim. The palm meets the pipe or rim before both pads can
-engage the flats. The stock control tests multiple alignments and a tilted approach.
-This is the geometric prediction. Measurements from the new platform gate are pending.
+On the public scene the top of the smaller nut is 53.8 mm below the guard rim.
+The stock hand approached the pipe from the side in two flat alignments and with a
+30 degree tilt. All three approaches stopped on contact with the pipe. With the tilt,
+the palm touched the pipe while the fingertips were still about 93 mm above the nut.
+Neither nut turned. The peak three-frame median load was 57.1 N, below the 150 N limit.
+A closed head also left both nuts at zero degrees.
 
 ## 5. Tool structure
 
